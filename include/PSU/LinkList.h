@@ -3,29 +3,29 @@
 
 #include "types.h"
 
-struct PSUPtrList;
+class PSUPtrList;
 class PSUPtrLink;
 
 /**
- * @brief TODO
+ * @brief Ancestor of JSupport's `JSUPtrList`
  */
 class PSUPtrLink {
-	friend struct PSUPtrList;
+	friend class PSUPtrList;
 
 protected:
 	PSUPtrLink(void*);
 	~PSUPtrLink();
 
 	void* mObject;     // _00
-	PSUPtrList* mList; // _04
+	PSUPtrList* mList; // _04, aka the "parent" or "supervisor" of this list node.
 	PSUPtrLink* mPrev; // _08
 	PSUPtrLink* mNext; // _0C
 };
 
 /**
- * @brief TODO
+ * @brief Ancestor of JSupport's `JSUPtrList`
  */
-struct PSUPtrList {
+class PSUPtrList {
 	friend class PSUPtrLink;
 
 protected:
@@ -36,6 +36,9 @@ protected:
 	void initiate();
 
 	PSUPtrLink* getFirstLink() const { return mHead; }
+	PSUPtrLink* getLastLink() const { return mTail; }
+	u32 getNumLinks() const { return mLinkCount; }
+
 	PSUPtrLink* getNthLink(u32) const;
 
 	bool append(PSUPtrLink*);
@@ -52,16 +55,15 @@ private:
 };
 
 /**
- * @brief TODO
+ * @brief Ancestor of JSupport's `JSULink`
  */
 template <typename T>
 class PSULink : public PSUPtrLink {
 public:
-	inline PSULink(T* object)
+	PSULink(T* object)
 	    : PSUPtrLink(static_cast<void*>(object))
 	{
 	}
-
 	~PSULink() { } // unused/inlined
 
 	// no DLL inlines.
@@ -70,18 +72,27 @@ public:
 };
 
 /**
- * @brief TODO
+ * @brief Ancestor of JSupport's `JSUList`
  */
 template <typename T>
-struct PSUList : public PSUPtrList {
+class PSUList : public PSUPtrList {
 public:
-	PSUList() { } // DLL, to do/check
-
+	PSUList() { }
 	~PSUList() { } // unused/inlined
 
 	// only DLL inlines:
 	bool append(PSULink<T>* link) { return PSUPtrList::append(link); }
 	bool remove(PSULink<T>* link) { return PSUPtrList::remove(link); }
+
+	// Fabricated (based on context and Wind Waker's `JSUList`)
+	bool prepend(PSULink<T>* link) { return PSUPtrList::prepend(link); }
+	bool insert(PSULink<T>* before, PSULink<T>* link) { return PSUPtrList::insert(before, link); }
+
+	// More fabricated member functions
+	PSULink<T>* getFirst() const { return static_cast<PSULink<T>*>(getFirstLink()); }
+	PSULink<T>* getLast() const { return static_cast<PSULink<T>*>(getLastLink()); }
+	PSULink<T>* getNth(u32 n) const { return static_cast<PSULink<T>*>(getNthLink(n)); }
+	PSULink<T>* getEnd() const { return nullptr; }
 
 	// _00-_0C = PSUPtrList
 };
