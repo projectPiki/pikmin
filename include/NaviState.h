@@ -72,7 +72,8 @@ public:
 /**
  * @brief TODO
  */
-struct NaviStateMachine : public StateMachine<Navi> {
+class NaviStateMachine : public StateMachine<Navi> {
+public:
 	virtual void init(Navi*); // _08
 
 	NaviState* getNaviState(Navi*);
@@ -87,7 +88,8 @@ struct NaviStateMachine : public StateMachine<Navi> {
  *
  * @note Size: 0x1C.
  */
-struct NaviAttackState : public NaviState {
+class NaviAttackState : public NaviState {
+public:
 	NaviAttackState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*); // _20
@@ -110,7 +112,8 @@ struct NaviAttackState : public NaviState {
  *
  * @note Size: 0x20.
  */
-struct NaviBuryState : public NaviState {
+class NaviBuryState : public NaviState {
+public:
 	NaviBuryState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*);      // _20
@@ -133,7 +136,8 @@ struct NaviBuryState : public NaviState {
  *
  * @note Size: 0x10.
  */
-struct NaviClearState : public NaviState {
+class NaviClearState : public NaviState {
+public:
 	NaviClearState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*); // _20
@@ -150,7 +154,8 @@ struct NaviClearState : public NaviState {
  *
  * @note Size: 0x30.
  */
-struct NaviContainerState : public NaviState, virtual public ContainerWin::Listener, virtual public GmWin::CloseListener {
+class NaviContainerState : public NaviState, virtual public ContainerWin::Listener, virtual public GmWin::CloseListener {
+public:
 	NaviContainerState();
 
 	virtual void init(Navi*);                       // _38
@@ -178,7 +183,8 @@ struct NaviContainerState : public NaviState, virtual public ContainerWin::Liste
  *
  * @note Size: 0x10.
  */
-struct NaviDeadState : public NaviState {
+class NaviDeadState : public NaviState {
+public:
 	NaviDeadState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*);      // _20
@@ -197,7 +203,8 @@ struct NaviDeadState : public NaviState {
  *
  * @note Size: 0x10.
  */
-struct NaviDemoInfState : public NaviState {
+class NaviDemoInfState : public NaviState {
+public:
 	NaviDemoInfState();
 
 	virtual void init(Navi*);                       // _38
@@ -378,7 +385,8 @@ public:
  *
  * @note Size: 0x1C.
  */
-struct NaviDemoWaitState : public NaviState {
+class NaviDemoWaitState : public NaviState {
+public:
 	NaviDemoWaitState();
 
 	virtual void init(Navi*);                       // _38
@@ -396,7 +404,8 @@ struct NaviDemoWaitState : public NaviState {
  *
  * @note Size: 0x24.
  */
-struct NaviFlickState : public NaviState {
+class NaviFlickState : public NaviState {
+public:
 	NaviFlickState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*);      // _20
@@ -419,7 +428,8 @@ struct NaviFlickState : public NaviState {
  *
  * @note Size: 0x10.
  */
-struct NaviFunbariState : public NaviState {
+class NaviFunbariState : public NaviState {
+public:
 	NaviFunbariState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*); // _20
@@ -436,7 +446,8 @@ struct NaviFunbariState : public NaviState {
  *
  * @note Size: 0x1C.
  */
-struct NaviGatherState : public NaviState {
+class NaviGatherState : public NaviState {
+public:
 	NaviGatherState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*); // _20
@@ -458,7 +469,8 @@ struct NaviGatherState : public NaviState {
  *
  * @note Size: 0x34.
  */
-struct NaviGeyzerState : public NaviState {
+class NaviGeyzerState : public NaviState {
+public:
 	NaviGeyzerState();
 
 	virtual void procBounceMsg(Navi*, MsgBounce*);  // _0C
@@ -484,7 +496,8 @@ struct NaviGeyzerState : public NaviState {
  *
  * @note Size: 0x18.
  */
-struct NaviIdleState : public NaviState {
+class NaviIdleState : public NaviState {
+public:
 	NaviIdleState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*); // _20
@@ -503,7 +516,8 @@ struct NaviIdleState : public NaviState {
  *
  * @note Size: 0x10.
  */
-struct NaviIroIroState : public NaviState {
+class NaviIroIroState : public NaviState {
+public:
 	NaviIroIroState();
 
 	virtual void init(Navi*);    // _38
@@ -519,7 +533,8 @@ struct NaviIroIroState : public NaviState {
  *
  * @note Size: 0x10.
  */
-struct NaviLockState : public NaviState {
+class NaviLockState : public NaviState {
+public:
 	NaviLockState();
 
 	virtual void init(Navi*);    // _38
@@ -535,7 +550,8 @@ struct NaviLockState : public NaviState {
  *
  * @note Size: 0x30.
  */
-struct NaviNukuAdjustState : public NaviState {
+class NaviNukuAdjustState : public NaviState {
+public:
 	NaviNukuAdjustState();
 
 	virtual void init(Navi*);    // _38
@@ -557,7 +573,8 @@ struct NaviNukuAdjustState : public NaviState {
  *
  * @note Size: 0x18.
  */
-struct NaviNukuState : public NaviState {
+class NaviNukuState : public NaviState {
+public:
 	NaviNukuState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*);      // _20
@@ -580,7 +597,8 @@ struct NaviNukuState : public NaviState {
  *
  * @note Size: 0x14.
  */
-struct NaviPartsAccessState : public NaviState {
+class NaviPartsAccessState : public NaviState {
+public:
 	NaviPartsAccessState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*);      // _20
@@ -599,7 +617,8 @@ struct NaviPartsAccessState : public NaviState {
  *
  * @note Size; 0x14.
  */
-struct NaviPelletState : public NaviState {
+class NaviPelletState : public NaviState {
+public:
 	NaviPelletState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*);      // _20
@@ -618,7 +637,8 @@ struct NaviPelletState : public NaviState {
  *
  * @note Size: 0x10.
  */
-struct NaviPickState : public NaviState {
+class NaviPickState : public NaviState {
+public:
 	NaviPickState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*); // _20
@@ -635,7 +655,8 @@ struct NaviPickState : public NaviState {
  *
  * @note Size: 0x18.
  */
-struct NaviPikiZeroState : public NaviState {
+class NaviPikiZeroState : public NaviState {
+public:
 	NaviPikiZeroState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*);      // _20
@@ -657,7 +678,8 @@ struct NaviPikiZeroState : public NaviState {
  *
  * @note Size: 0x10.
  */
-struct NaviPressedState : public NaviState {
+class NaviPressedState : public NaviState {
+public:
 	NaviPressedState();
 
 	virtual void init(Navi*);                       // _38
@@ -674,7 +696,8 @@ struct NaviPressedState : public NaviState {
  *
  * @note Size: 0x14.
  */
-struct NaviPushPikiState : public NaviState {
+class NaviPushPikiState : public NaviState {
+public:
 	NaviPushPikiState();
 
 	virtual void procCollideMsg(Navi*, MsgCollide*); // _1C
@@ -693,7 +716,8 @@ struct NaviPushPikiState : public NaviState {
  *
  * @note Size: 0x14.
  */
-struct NaviPushState : public NaviState {
+class NaviPushState : public NaviState {
+public:
 	NaviPushState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*);       // _20
@@ -712,7 +736,8 @@ struct NaviPushState : public NaviState {
  *
  * @note Size: 0x14.
  */
-struct NaviReleaseState : public NaviState {
+class NaviReleaseState : public NaviState {
+public:
 	NaviReleaseState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*); // _20
@@ -730,7 +755,8 @@ struct NaviReleaseState : public NaviState {
  *
  * @note Size: 0x10.
  */
-struct NaviRopeExitState : public NaviState {
+class NaviRopeExitState : public NaviState {
+public:
 	NaviRopeExitState();
 
 	virtual void procBounceMsg(Navi*, MsgBounce*); // _0C
@@ -747,7 +773,8 @@ struct NaviRopeExitState : public NaviState {
  *
  * @note Size: 0x10.
  */
-struct NaviRopeState : public NaviState {
+class NaviRopeState : public NaviState {
+public:
 	NaviRopeState();
 
 	virtual void init(Navi*);    // _38
@@ -763,7 +790,8 @@ struct NaviRopeState : public NaviState {
  *
  * @note Size: 0x10.
  */
-struct NaviSowState : public NaviState {
+class NaviSowState : public NaviState {
+public:
 	NaviSowState();
 
 	virtual void init(Navi*);    // _38
@@ -779,7 +807,8 @@ struct NaviSowState : public NaviState {
  *
  * @note Size: 0x40.
  */
-struct NaviStartingState : public NaviState {
+class NaviStartingState : public NaviState {
+public:
 	enum EStartPhase {
 		STARTPHASE_Delay         = 0,
 		STARTPHASE_MoveToGoal    = 1,
@@ -810,7 +839,8 @@ struct NaviStartingState : public NaviState {
  *
  * @note Size: 0x24.
  */
-struct NaviStuckState : public NaviState {
+class NaviStuckState : public NaviState {
+public:
 	NaviStuckState();
 
 	virtual void init(Navi*);    // _38
@@ -829,7 +859,8 @@ struct NaviStuckState : public NaviState {
  *
  * @note Size: 0x18.
  */
-struct NaviThrowState : public NaviState {
+class NaviThrowState : public NaviState {
+public:
 	NaviThrowState();
 
 	virtual void procTargetMsg(Navi*, MsgTarget*); // _18
@@ -850,7 +881,8 @@ struct NaviThrowState : public NaviState {
  *
  * @note Size: 0x2C.
  */
-struct NaviThrowWaitState : public NaviState {
+class NaviThrowWaitState : public NaviState {
+public:
 	NaviThrowWaitState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*); // _20
@@ -881,7 +913,8 @@ struct NaviThrowWaitState : public NaviState {
  *
  * @note Size: 0x14.
  */
-struct NaviUfoAccessState : public NaviState {
+class NaviUfoAccessState : public NaviState {
+public:
 	NaviUfoAccessState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*);      // _20
@@ -900,7 +933,8 @@ struct NaviUfoAccessState : public NaviState {
  *
  * @note Size: 0x24.
  */
-struct NaviUfoState : public NaviState {
+class NaviUfoState : public NaviState {
+public:
 	NaviUfoState();
 
 	virtual void procCollideMsg(Navi*, MsgCollide*); // _1C
@@ -924,7 +958,8 @@ struct NaviUfoState : public NaviState {
  *
  * @note Size: 0x20.
  */
-struct NaviWalkState : public NaviState {
+class NaviWalkState : public NaviState {
+public:
 	NaviWalkState();
 
 	virtual void procCollideMsg(Navi*, MsgCollide*); // _1C
@@ -948,7 +983,8 @@ struct NaviWalkState : public NaviState {
  *
  * @note Size: 0x10.
  */
-struct NaviWaterState : public NaviState {
+class NaviWaterState : public NaviState {
+public:
 	NaviWaterState();
 
 	virtual void init(Navi*);    // _38
