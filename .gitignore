@@ -16,7 +16,6 @@ orig/*/*
 *.o
 *.map
 *.MAP
-*.bat
 
 # Build files
 build/
@@ -34,7 +33,6 @@ compile_commands.json
 # Miscellaneous
 /*.txt
 *.exe
-!clang-format.exe
 /decomp
 tools/mwcc_compiler
 tools/dtk
