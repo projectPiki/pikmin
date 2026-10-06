@@ -36,6 +36,7 @@ Index
   - [Linux](#linux)
 - [Building](#building)
 - [Diffing](#diffing)
+- [Coding Style](#coding-style)
 
 Dependencies
 ------------
@@ -111,3 +112,43 @@ Download the latest release from [encounter/objdiff](https://github.com/encounte
 
 Select an object from the left sidebar to begin diffing. Changes to the project will rebuild automatically: changes to source files, headers, `configure.py`, `splits.txt` or `symbols.txt`.
 
+## Coding Style
+
+Our clang-format rules require clang-format 21 at minimum. Your installed version can be checked with the command `clang-format --version`. It is recommended that one use the latest clang-format version to avoid formatting regressions. Most IDEs have support or plugins for formatting code as one writes it using clang-format; this is the best way to use it. We also have a handful of [coding style guidelines on our wiki](https://github.com/projectPiki/pikmin/wiki/Coding-Style-Guidelines) that go beyond what clang-format enforces.
+
+If for some reason you must format all source files in the repository, then there are scripts in this repository to do so, but one must have clang-format installed in a way that is accessible from the command line to use them.
+
+### Windows
+
+There are three options to install clang-format:
+
+1. Install just clang-format via the [PyPI package manager](https://pypi.org/).
+   ```
+   python -m pip install clang-format
+   ```
+   If you receive the following warning, add the script path mentioned in it to your `%PATH%` environment variable.
+   ```
+   WARNING: The script clang-format.exe is installed in '...' which is not on PATH.
+   ```
+2. Install all of LLVM to obtain, among other programs, clang-format. You may either obtain an installer via winget or via the [official LLVM Download Page](https://releases.llvm.org/). It will be necessary to add the LLVM install directory (the default is `C:\Program Files\LLVM\bin`) to your `%PATH%` environment variable.
+   ```
+   winget install -e --id LLVM.LLVM
+   ```
+3. Otherwise obtain a sufficient `clang-format.exe` binary and put it in the root of this repository. The script can find it from there.
+
+Run the command `.\format-files.bat` from the root of this repository to format all files.
+
+### Mac OS
+
+Install clang-format via the [Homebrew package manager](https://brew.sh/).
+```sh
+brew install clang-format
+```
+
+Run the command `sh ./format-files.sh` from the root of this repository to format all files.
+
+### Linux
+
+Install clang-format from your distribution's package manager.
+
+Run the command `sh ./format-files.sh` from the root of this repository to format all files.
