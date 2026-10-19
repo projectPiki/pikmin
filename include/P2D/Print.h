@@ -24,8 +24,8 @@ public:
 
 	void setFontSize(int width, int height)
 	{
-		mFontWidth  = width > 0 ? width : 0;
-		mFontHeight = height > 0 ? height : 0;
+		mFontWidth  = (width > 0) ? width : 0;
+		mFontHeight = (height > 0) ? height : 0;
 	}
 
 	f32 getCursorH() { return mCursorX; }

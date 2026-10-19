@@ -520,7 +520,7 @@ void MoviePlayer::startMovie(int movieIdx, int, Creature* target, immut Vector3f
 		mStackInfoList.add(info);
 	}
 
-	bool printToggle   = gsys->mTogglePrint != FALSE;
+	bool printToggle   = (gsys->mTogglePrint != FALSE);
 	gsys->mTogglePrint = TRUE;
 	PRINT("*--------------- %.2fk free\n", gsys->getHeap(SYSHEAP_App)->getFree() / 1024.0f);
 	gsys->mTogglePrint = printToggle;
@@ -693,7 +693,7 @@ void MoviePlayer::update()
 				if (gameflow.mGameInterface) {
 					gameflow.mGameInterface->message(MOVIECMD_ShowHUD, 0);
 				}
-				bool togglePrint   = gsys->mTogglePrint != FALSE;
+				bool togglePrint   = (gsys->mTogglePrint != FALSE);
 				gsys->mTogglePrint = TRUE;
 				PRINT("clearing top heap!\n");
 				gsys->resetHeap(SYSHEAP_Movie, AYU_STACK_GROW_DOWN);

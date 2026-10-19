@@ -166,7 +166,7 @@ void LightGroup::loadini(CmdStream* commands)
 void LightGroup::refresh(Graphics& gfx, immut Matrix4f* lightMtx)
 {
 	if (mFlares.Child() && mFlareGroup) {
-		immut Matrix4f* mtx = mJointIndex == -1 ? lightMtx : &mParentShape->getAnimMatrix(mJointIndex);
+		immut Matrix4f* mtx = (mJointIndex == -1) ? lightMtx : &mParentShape->getAnimMatrix(mJointIndex);
 
 		FOREACH_NODE(LightFlare, mFlares.Child(), flare)
 		{

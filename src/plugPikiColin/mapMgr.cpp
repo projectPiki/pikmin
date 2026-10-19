@@ -184,7 +184,7 @@ void DynCollShape::jointVisible(int jointIdx, BOOL setVisible)
 {
 	FOREACH_NODE(Joint, mCollisionModel->mJointList[jointIdx].mParent->mChild, joint)
 	{
-		mJointVisibility[joint->mIndex] = setVisible != FALSE;
+		mJointVisibility[joint->mIndex] = (setVisible != FALSE);
 	}
 }
 

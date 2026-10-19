@@ -1362,7 +1362,7 @@ ModeState* DayOverModeState::update(u32& result)
 				PRINT("using save game file %d with %d as the spare\n", gameflow.mGamePrefs.mMemCardSaveIndex,
 				      gameflow.mGamePrefs.mSpareMemCardSaveIndex);
 
-				bool printSetting  = gsys->mTogglePrint != FALSE;
+				bool printSetting  = (gsys->mTogglePrint != FALSE);
 				gsys->mTogglePrint = TRUE;
 				PRINT("doing save now!!\n");
 				gameflow.mMemoryCard.saveCurrentGame();
@@ -1934,7 +1934,7 @@ public:
 		_3C4[2] = 1000.0f;
 		_3C4[3] = 3000.0f;
 
-		bool old           = gsys->mTogglePrint != FALSE;
+		bool old           = (gsys->mTogglePrint != FALSE);
 		gsys->mTogglePrint = TRUE;
 		PRINT("tekiHeap has %d bytes free\n", gsys->getHeap(SYSHEAP_Teki)->getFree());
 		gsys->mTogglePrint = old;
@@ -1964,7 +1964,7 @@ public:
 		if (!gameflow.mMoviePlayer->mIsActive) {
 			// if we have no active cutscene (or text screen), reset our movie heap to make sure we're not leaking memory
 			if (gsys->getHeap(SYSHEAP_Movie)->getTopUsed()) {
-				bool old           = gsys->mTogglePrint != FALSE;
+				bool old           = (gsys->mTogglePrint != FALSE);
 				gsys->mTogglePrint = TRUE;
 				gsys->resetHeap(SYSHEAP_Movie, AYU_STACK_GROW_DOWN);
 				gsys->mTogglePrint = old;

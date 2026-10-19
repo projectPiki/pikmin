@@ -37,7 +37,7 @@ public:
 	void insert(Creature*, f32);
 
 	// unused/inlined:
-	SearchBuffer TERNARY_BUGFIX(&, MACRO_NOTHING) operator=(immut SearchBuffer&);
+	TERNARY_BUGFIX(SearchBuffer&, SearchBuffer) operator=(immut SearchBuffer&);
 	int getIndex(Creature*);
 	void reset();
 	void update();

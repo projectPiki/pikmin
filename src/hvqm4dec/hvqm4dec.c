@@ -2088,9 +2088,9 @@ void HVQM4InitSeqObj(SeqObj* obj, VideoInfo* header)
 u32 HVQM4BuffSize(SeqObj* obj)
 {
 	const int nblocks_h    = obj->frame_width / 4;
-	const int uv_nblocks_h = obj->h_samp == 2 ? nblocks_h >> 1 : nblocks_h;
+	const int uv_nblocks_h = (obj->h_samp == 2) ? nblocks_h >> 1 : nblocks_h;
 	const int nblocks_v    = obj->frame_height / 4;
-	const int uv_nblocks_v = obj->v_samp == 2 ? nblocks_v >> 1 : nblocks_v;
+	const int uv_nblocks_v = (obj->v_samp == 2) ? nblocks_v >> 1 : nblocks_v;
 
 	const int y_blocks   = (nblocks_h + 2) * (nblocks_v + 2);
 	const int unblocks_v = (uv_nblocks_h + 2) * (uv_nblocks_v + 2);
@@ -2114,7 +2114,7 @@ void HVQM4SetBuffer(SeqObj* obj, void* buf)
 	setHVQPlaneDesc(obj, 1, obj->h_samp, obj->v_samp);
 	setHVQPlaneDesc(obj, 2, obj->h_samp, obj->v_samp);
 
-	if ((ws->landscape = obj->frame_width >= obj->frame_height) != 0) {
+	if ((ws->landscape = (obj->frame_width >= obj->frame_height)) != 0) {
 		ws->nestsize_h = 70;
 		ws->nestsize_v = 38;
 	} else {

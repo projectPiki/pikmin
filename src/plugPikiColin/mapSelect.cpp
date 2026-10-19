@@ -193,7 +193,7 @@ public:
 			// story mode = world map
 			mapWindow = new zen::DrawWorldMap;
 
-			bool old = gsys->mTogglePrint != FALSE;
+			bool old = (gsys->mTogglePrint != FALSE);
 			// you wanna hear this, I promise - Colin, probably.
 			gsys->mTogglePrint = TRUE;
 #if defined(VERSION_PIKIDEMO)
