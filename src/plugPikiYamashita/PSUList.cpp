@@ -3,10 +3,10 @@
 /**
  * @todo: Documentation
  */
-PSUPtrLink::PSUPtrLink(void* value)
+PSUPtrLink::PSUPtrLink(void* object)
 {
 	mList   = nullptr;
-	mObject = value;
+	mObject = object;
 	mPrev   = nullptr;
 	mNext   = nullptr;
 }
@@ -72,12 +72,12 @@ void PSUPtrList::setFirst(PSUPtrLink* link)
  */
 bool PSUPtrList::append(PSUPtrLink* link)
 {
-	bool isEmpty = link->mList == nullptr;
-	if (!isEmpty) {
-		isEmpty = link->mList->remove(link);
+	bool canAppend = (link->mList == nullptr);
+	if (!canAppend) {
+		canAppend = link->mList->remove(link);
 	}
 
-	if (isEmpty) {
+	if (canAppend) {
 		if (mLinkCount == 0) {
 			setFirst(link);
 		} else {
@@ -90,7 +90,7 @@ bool PSUPtrList::append(PSUPtrLink* link)
 		}
 	}
 
-	return isEmpty;
+	return canAppend;
 }
 
 /**
@@ -99,12 +99,12 @@ bool PSUPtrList::append(PSUPtrLink* link)
  */
 bool PSUPtrList::prepend(PSUPtrLink* link)
 {
-	bool isEmpty = link->mList == nullptr;
-	if (!isEmpty) {
-		isEmpty = link->mList->remove(link);
+	bool canPrepend = (link->mList == nullptr);
+	if (!canPrepend) {
+		canPrepend = link->mList->remove(link);
 	}
 
-	if (isEmpty) {
+	if (canPrepend) {
 		if (mLinkCount == 0) {
 			setFirst(link);
 		} else {
@@ -117,7 +117,7 @@ bool PSUPtrList::prepend(PSUPtrLink* link)
 		}
 	}
 
-	return isEmpty;
+	return canPrepend;
 }
 
 /**
@@ -136,12 +136,12 @@ bool PSUPtrList::insert(PSUPtrLink* list, PSUPtrLink* link)
 		return false;
 	}
 
-	bool isEmpty = link->mList == nullptr;
-	if (!isEmpty) {
-		isEmpty = link->mList->remove(link);
+	bool canInsert = (link->mList == nullptr);
+	if (!canInsert) {
+		canInsert = link->mList->remove(link);
 	}
 
-	if (isEmpty) {
+	if (canInsert) {
 		// Totally unnecessary variable... necessary for matching.
 		PSUPtrLink* listPrev = list->mPrev;
 
@@ -153,7 +153,7 @@ bool PSUPtrList::insert(PSUPtrLink* list, PSUPtrLink* link)
 		mLinkCount++;
 	}
 
-	return isEmpty;
+	return canInsert;
 }
 
 /**
@@ -161,8 +161,8 @@ bool PSUPtrList::insert(PSUPtrLink* list, PSUPtrLink* link)
  */
 bool PSUPtrList::remove(PSUPtrLink* link)
 {
-	bool isUnlinked = link->mList == this;
-	if (isUnlinked) {
+	bool canRemove = (link->mList == this);
+	if (canRemove) {
 		if (mLinkCount == 1) {
 			mHead = nullptr;
 			mTail = nullptr;
@@ -183,7 +183,7 @@ bool PSUPtrList::remove(PSUPtrLink* link)
 		mLinkCount--;
 	}
 
-	return isUnlinked;
+	return canRemove;
 }
 
 /**

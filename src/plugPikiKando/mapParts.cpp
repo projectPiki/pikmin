@@ -92,8 +92,8 @@ void MapSlider::init()
  */
 void MapSlider::update()
 {
-	bool activationReached = mContactTickCount >= mActivationCount;
-	bool triggerReached    = mContactTickCount >= mTriggerCount;
+	bool activationReached = (mContactTickCount >= mActivationCount);
+	bool triggerReached    = (mContactTickCount >= mTriggerCount);
 
 	f32 holdTime;
 	if (mDirectionMode == 1) {

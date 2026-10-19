@@ -1090,7 +1090,7 @@ void AnimDca::read(RandomAccessStream& input)
 		mAnimInfo[i].mGroupIndex = input.readInt();
 
 		int parentIndex          = input.readInt();
-		mAnimInfo[i].mParentInfo = parentIndex == -1 ? 0 : &mAnimInfo[parentIndex];
+		mAnimInfo[i].mParentInfo = (parentIndex == -1) ? 0 : &mAnimInfo[parentIndex];
 
 		// Read scale parameters (3 entries for x, y, and z)
 		int j;
@@ -1324,7 +1324,7 @@ void AnimDck::read(RandomAccessStream& stream)
 		mAnimInfo[i].mGroupIndex = stream.readInt();
 
 		int parentIndex          = stream.readInt();
-		mAnimInfo[i].mParentInfo = parentIndex == -1 ? 0 : &mAnimInfo[parentIndex];
+		mAnimInfo[i].mParentInfo = (parentIndex == -1) ? 0 : &mAnimInfo[parentIndex];
 
 		// Read scale parameters (3 entries for x, y, and z)
 		int j;
@@ -3025,7 +3025,7 @@ void BaseShape::calcBasePose(immut Matrix4f& target)
 
 		int parentIndex = mJointList[i].mParentIndex;
 		Matrix4f initialPose;
-		immut Matrix4f* currentMatrix = parentIndex == -1 ? &target : &mJointList[parentIndex].mAnimMatrix;
+		immut Matrix4f* currentMatrix = (parentIndex == -1) ? &target : &mJointList[parentIndex].mAnimMatrix;
 		mJointList[i].mAnimMatrix.makeConcatSRT(currentMatrix, initialPose, srt);
 		mJointList[i].mAnimMatrix.inverse(&mJointList[i].mInverseAnimMatrix);
 	}

@@ -81,7 +81,7 @@ void GaugeInfo::update()
 			mState = STATE_Visible;
 		}
 
-		f32 clampedPhase = mFadeInPhase < HALF_PI ? mFadeInPhase : HALF_PI;
+		f32 clampedPhase = (mFadeInPhase < HALF_PI) ? mFadeInPhase : HALF_PI;
 
 		// do fade-in over the first quarter of a sine curve for nice smooth motion
 		mDisplayAlpha    = sinf(clampedPhase) * 255.0f; // 0-255
@@ -129,10 +129,10 @@ void GaugeInfo::showDigits(Vector3f centerPos, immut Colour& colour, int number,
 #else
 	// clamp number to two digits, because that's all this is coded to handle
 	// (in practice, I don't think anything can be carried/pushed by 100 Pikmin at once, but this is safer)
-	int num = number > 99 ? 99 : number;
+	int num = (number > 99) ? 99 : number;
 #endif
 
-	int numDigits = num >= 10 ? 2 : 1;
+	int numDigits = (num >= 10) ? 2 : 1;
 
 	// if 2 digits, move the "ones" digit position to the right (since we draw that first)
 	if (numDigits == 2) {

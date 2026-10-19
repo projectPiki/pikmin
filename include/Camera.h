@@ -73,7 +73,7 @@ public:
 
 	void setBoundOffset(immut Vector3f* pos)
 	{
-		mHasBoundOffset = pos != nullptr;
+		mHasBoundOffset = (pos != nullptr);
 		if (mHasBoundOffset) {
 			mBoundOffset = *pos;
 		}

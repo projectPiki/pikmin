@@ -38,7 +38,7 @@ TRKBufferID TRKTestForPacket(void)
 		TRKGetFreeBuffer(&id, &b);
 		if (bytes > 0x880) {
 			for (; bytes > 0; bytes -= batch) {
-				batch = bytes > 0x880 ? 0x880 : bytes;
+				batch = (bytes > 0x880) ? 0x880 : bytes;
 				TRKReadUARTN(b->data, batch);
 			}
 			TRKStandardACK(b, DSMSG_ReplyNAK, 6);
