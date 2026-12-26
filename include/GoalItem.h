@@ -149,10 +149,7 @@ public:
 	s16 mWaypointIdx;                     // _42A
 	u32 mHeldPikis[3];                    // _42C, contains counts for leaf/bud/flower
 	ItemShapeObject* _438[3];             // _438
-	GoalLeg* _444;                        // _444
-	RopeItem* mRope[3];                   // _448
-	u32 _454;                             // _454
-	u32 _458;                             // _458
+	GoalLeg mLegs[3];                     // _444
 	SeContext _45C;                       // _45C
 	ShapeDynMaterials mAnimatedMaterials; // _484
 };
