@@ -981,8 +981,8 @@ bool TaiCollecTargetPelletAction::act(Teki& teki)
 	Pellet* nearest  = (Pellet*)pelletMgr->findClosest(
 	    teki.getPosition(),
 	    stack_new(TekiAndCondition)(stack_new(TekiAndCondition)(stack_new(TekiVisibleCondition)(&teki),
-	                                                            stack_new(TekiCollecTargetPelletCondition)(&teki, carryPower)),
-	                                stack_new(TekiNotCondition)(stack_new(TekiCreaturePointerCondition)(target))));
+		                                                        stack_new(TekiCollecTargetPelletCondition)(&teki, carryPower)),
+		                            stack_new(TekiNotCondition)(stack_new(TekiCreaturePointerCondition)(target))));
 	if (!nearest) {
 		return false;
 	}

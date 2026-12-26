@@ -1248,7 +1248,7 @@ void PlayerState::preloadHenkaMovie()
 	}
 
 	int movies[5] = { DEMOID_ShipUpgradePractice, DEMOID_ShipUpgradeForest, DEMOID_ShipUpgradeCave, DEMOID_ShipUpgradeYakushima,
-		              DEMOID_ShipUpgradeLast };
+	                  DEMOID_ShipUpgradeLast };
 	if (level != mShipUpgradeLevel) {
 		gameflow.mGameInterface->movie(movies[level - 1], 0, nullptr, nullptr, nullptr, CAF_AllVisibleMask, true);
 	}

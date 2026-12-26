@@ -781,9 +781,9 @@ void TaiSwallowFlickingAction::flick(Teki& teki)
 	    = InteractFlick(&teki, teki.getParameterF(TPF_LowerFlickPower), teki.getParameterF(TPF_LowerAttackPower), FLICK_BACKWARDS_ANGLE);
 	TekiAndCondition NRef cond = TekiAndCondition(
 	    stack_new(TekiAndCondition)(stack_new(TekiRecognitionCondition)(&teki),
-	                                stack_new(TekiNotCondition)(stack_new(TekiStickingCondition)())),
+		                            stack_new(TekiNotCondition)(stack_new(TekiStickingCondition)())),
 	    stack_new(TekiAndCondition)(stack_new(TekiDistanceCondition)(&teki, teki.getLowerRange()),
-	                                stack_new(TekiAngleCondition)(&teki, teki.getParameterF(SWALLOWPF_FlickLowerAngle))));
+		                            stack_new(TekiAngleCondition)(&teki, teki.getParameterF(SWALLOWPF_FlickLowerAngle))));
 	teki.interactNaviPiki(flick, cond);
 
 	TekiAndCondition(nullptr, nullptr);
@@ -801,9 +801,9 @@ bool TaiSwallowSwallowingFlickAction::act(Teki& teki)
 		                                           teki.getDirection() + NMathF::pi);
 		TekiAndCondition NRef cond = TekiAndCondition(
 		    stack_new(TekiAndCondition)(stack_new(TekiRecognitionCondition)(&teki),
-		                                stack_new(TekiNotCondition)(stack_new(TekiStickingCondition)())),
+			                            stack_new(TekiNotCondition)(stack_new(TekiStickingCondition)())),
 		    stack_new(TekiAndCondition)(stack_new(TekiDistanceCondition)(&teki, teki.getLowerRange()),
-		                                stack_new(TekiAngleCondition)(&teki, teki.getParameterF(SWALLOWPF_FlickLowerAngle))));
+			                            stack_new(TekiAngleCondition)(&teki, teki.getParameterF(SWALLOWPF_FlickLowerAngle))));
 		teki.interactNaviPiki(flick, cond);
 	}
 	return false;
