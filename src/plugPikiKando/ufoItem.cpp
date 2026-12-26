@@ -195,7 +195,7 @@ void UfoItem::setTroubleEffect(bool set)
 void UfoItem::startTroubleEffectOne(int id)
 {
 	EffectMgr::effTypeTable ids[6] = { EffectMgr::EFF_Rocket_MkB,  EffectMgr::EFF_Rocket_MkS,  EffectMgr::EFF_Rocket_Hiba,
-		                               EffectMgr::EFF_Rocket_Hiba, EffectMgr::EFF_Rocket_Hiba, EffectMgr::EFF_Rocket_Biri };
+	                                   EffectMgr::EFF_Rocket_Hiba, EffectMgr::EFF_Rocket_Hiba, EffectMgr::EFF_Rocket_Biri };
 	mTroubleFxGenList[id]          = effectMgr->create(ids[id], mTroubleFxPositionList[id], nullptr, nullptr);
 	mTroubleFxGenList[id]->setEmitPosPtr(&mTroubleFxPositionList[id]);
 
