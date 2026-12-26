@@ -671,9 +671,9 @@ static char* float2str(va_list arg, char* buff, print_format* format, int unused
 
 		goto f_format;
 	}
+	e_format:
 	case 'e':
 	case 'E':
-	e_format:
 	{
 		if (dec.sig.length > format->precision + 1) {
 			round_decimal(&dec, format->precision + 1);
@@ -725,8 +725,8 @@ static char* float2str(va_list arg, char* buff, print_format* format, int unused
 
 		break;
 	}
-	case 'f':
 	f_format:
+	case 'f':
 	{
 		if ((frac_digits = -dec.exp + dec.sig.length - 1) < 0) {
 			frac_digits = 0;
@@ -997,9 +997,9 @@ static int __pformatter(void* (*WriteProc)(void*, const char*, size_t), void* Wr
 			num_chars = 1;
 			break;
 		}
+		conversion_error:
 		case 0xFF:
 		default:
-		conversion_error:
 		{
 			num_chars = strlen(curr_format);
 			chars_written += num_chars;

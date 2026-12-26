@@ -330,10 +330,9 @@ static int __sformatter(int (*ReadProc)(void*, int, int), void* ReadProcArg, con
 		case 'i':
 		{
 			base = 0;
-			// fallthrough
-		}
+
 		signed_int:
-		{
+
 			if ((format.argument_options == long_long_argument))
 				u_long_long_num = __strtoull(base, format.field_width, ReadProc, ReadProcArg, &num_chars, &negative, &overflow);
 			else
@@ -349,10 +348,9 @@ static int __sformatter(int (*ReadProc)(void*, int, int), void* ReadProcArg, con
 				long_long_num = (negative ? -u_long_long_num : u_long_long_num);
 			else
 				long_num = (negative ? -u_long_num : u_long_num);
-			// fallthrough
-		}
+
 		signed_int_assign:
-		{
+
 			if (arg_ptr) {
 				switch (format.argument_options) {
 				case normal_argument:
@@ -392,10 +390,9 @@ static int __sformatter(int (*ReadProc)(void*, int, int), void* ReadProcArg, con
 		case 'X':
 		{
 			base = 16;
-			// fallthrough
-		}
+
 		unsigned_int:
-		{
+
 			if ((format.argument_options == long_long_argument))
 				u_long_long_num = __strtoull(base, format.field_width, ReadProc, ReadProcArg, &num_chars, &negative, &overflow);
 			else
@@ -413,10 +410,9 @@ static int __sformatter(int (*ReadProc)(void*, int, int), void* ReadProcArg, con
 				else
 					u_long_num = -u_long_num;
 			}
-			// fallthrough
-		}
+
 		unsigned_int_assign:
-		{
+
 			if (arg_ptr) {
 				switch (format.argument_options) {
 				case normal_argument:
@@ -442,13 +438,13 @@ static int __sformatter(int (*ReadProc)(void*, int, int), void* ReadProcArg, con
 			conversions++;
 			break;
 		}
+		flt:
 		case 'a':
 		case 'f':
 		case 'e':
 		case 'E':
 		case 'g':
 		case 'G':
-		flt:
 		{
 			long_double_num = __strtold(format.field_width, ReadProc, ReadProcArg, &num_chars, &overflow);
 
@@ -457,10 +453,9 @@ static int __sformatter(int (*ReadProc)(void*, int, int), void* ReadProcArg, con
 			}
 
 			chars_read += num_chars;
-			// fallthrough
-		}
+
 		assign_float:
-		{
+
 			if (arg_ptr) {
 				switch (format.argument_options) {
 				case normal_argument:
