@@ -12,7 +12,6 @@ enum KeyboardButtons {
 	KBBTN_CSTICK_RIGHT = 1 << 1,  // 0x2
 	KBBTN_CSTICK_UP    = 1 << 2,  // 0x4
 	KBBTN_CSTICK_DOWN  = 1 << 3,  // 0x8
-	/* One, two, skip a few. */   //
 	KBBTN_DPAD_LEFT    = 1 << 8,  // 0x100
 	KBBTN_DPAD_RIGHT   = 1 << 9,  // 0x200
 	KBBTN_DPAD_UP      = 1 << 10, // 0x400
